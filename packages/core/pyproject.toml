@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=42", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "urdf-validator"
+version = "0.1.0"
+description = "Accurate URDF validation for Isaac Sim / MuJoCo RL workflows"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.24",
+    "networkx>=3.0",
+]
+
+[project.optional-dependencies]
+mesh = ["trimesh[easy]>=4.0"]
+dev  = ["pytest>=7", "trimesh[easy]>=4.0"]
+
+[project.scripts]
+urdf-validator = "urdf_validator.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["urdf_validator*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

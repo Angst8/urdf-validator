@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!-- mass=1.0 kg 但惯量是 g·mm² 量级（差 1e6 倍）-->
+<!-- 1 kg 球体 r≈0.062m 的参考惯量 ≈ 1.5e-3 kg·m²   -->
+<!-- 这里给的是 1500 kg·m²，比参考值大 ~1e6 倍         -->
+<robot name="unit_error">
+  <link name="base_link"/>
+  <link name="arm_link">
+    <inertial>
+      <mass value="1.0"/>
+      <inertia ixx="1500.0" ixy="0" ixz="0" iyy="1500.0" iyz="0" izz="1500.0"/>
+    </inertial>
+  </link>
+  <joint name="shoulder" type="revolute">
+    <parent link="base_link"/>
+    <child link="arm_link"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.57" upper="1.57" effort="100" velocity="1.0"/>
+  </joint>
+</robot>

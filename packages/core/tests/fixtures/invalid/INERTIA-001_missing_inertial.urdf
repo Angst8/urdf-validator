@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<!-- revolute joint 的 child link 没有 <inertial> -->
+<robot name="missing_inertial">
+  <link name="base_link"/>
+
+  <link name="arm_link"/>
+
+  <joint name="shoulder" type="revolute">
+    <parent link="base_link"/>
+    <child link="arm_link"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.57" upper="1.57" effort="100" velocity="1.0"/>
+  </joint>
+</robot>

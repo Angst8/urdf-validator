@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!-- 违反三角不等式：Izz=100 > Ixx+Iyy=2 -->
+<robot name="triangle_violation">
+  <link name="base_link"/>
+  <link name="arm_link">
+    <inertial>
+      <mass value="1.0"/>
+      <inertia ixx="1.0" ixy="0" ixz="0" iyy="1.0" iyz="0" izz="100.0"/>
+    </inertial>
+  </link>
+  <joint name="shoulder" type="revolute">
+    <parent link="base_link"/>
+    <child link="arm_link"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.57" upper="1.57" effort="100" velocity="1.0"/>
+  </joint>
+</robot>

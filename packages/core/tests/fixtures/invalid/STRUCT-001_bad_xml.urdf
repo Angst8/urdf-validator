@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+<robot name="bad">
+  <link name="base_link"
+  <!-- 未闭合的标签，非法 XML -->
+</robot>

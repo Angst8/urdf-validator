@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!-- A → B → C → A 形成环 -->
+<robot name="cycle">
+  <link name="A"/>
+  <link name="B"/>
+  <link name="C"/>
+  <joint name="j_ab" type="fixed">
+    <parent link="A"/>
+    <child link="B"/>
+  </joint>
+  <joint name="j_bc" type="fixed">
+    <parent link="B"/>
+    <child link="C"/>
+  </joint>
+  <joint name="j_ca" type="fixed">
+    <parent link="C"/>
+    <child link="A"/>
+  </joint>
+</robot>

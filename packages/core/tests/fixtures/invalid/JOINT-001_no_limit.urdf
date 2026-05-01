@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!-- revolute joint 缺 <limit> -->
+<robot name="no_limit">
+  <link name="base_link"/>
+  <link name="arm_link">
+    <inertial>
+      <mass value="1.0"/>
+      <inertia ixx="0.01" ixy="0" ixz="0" iyy="0.01" iyz="0" izz="0.01"/>
+    </inertial>
+  </link>
+  <joint name="shoulder" type="revolute">
+    <parent link="base_link"/>
+    <child link="arm_link"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+</robot>
